@@ -1,19 +1,28 @@
-TRENDVAULT WEBSITE — UPDATED PRODUCT CATALOGUE
+TRENDVAULT 4.0
+==============
 
-Files:
-- index.html: page structure and content
-- styles.css: responsive visual design and product photo thumbnails
-- script.js: product catalogue, affiliate destinations and category filters
-- assets/: product photos supplied for the bathroom mat, kids gloves and slippers
+A responsive static storefront for TrendVault.
 
-Deployment:
-1. Replace the files in your GitHub repository with the contents of this folder.
-2. Commit and push to the production branch connected to Vercel.
-3. Vercel should automatically create a new deployment.
-4. Open the live site and test all three product links and image thumbnails.
+FILES
+- index.html: page structure and metadata
+- styles.css: responsive premium black-and-gold design
+- script.js: product catalogue, filters, search and image galleries
+- assets/: brand assets and product photography
 
-Affiliate-link checks:
-- Bathroom mat: AliExpress short link supplied by the site owner.
-- Kids gloves and VeraCosy slippers: Amazon short links supplied by the site owner. Confirm in your Amazon Associates account that each is a valid Special Link generated for your Associate ID and the correct marketplace.
+LOCAL PREVIEW
+Open index.html in a browser. For best results, use VS Code Live Server.
 
-Prices are not hard-coded because they can change. The site tells visitors to check the seller's current listing. Product details should be checked against the live listing before publication.
+VERCEL
+This is a static website. Keep the project root as the Root Directory.
+Framework Preset: Other
+Build Command: leave empty
+Output Directory: leave empty or use .
+No environment variables are required.
+
+GITHUB
+Upload the contents of this folder (not the enclosing folder) to the root of your existing repository.
+Make sure the assets folder is uploaded with its files. GitHub can upload multiple files in one batch; if needed, upload the contents of assets in batches.
+
+AFFILIATE LINKS
+The product destinations supplied by the site owner are retained in script.js.
+Verify each affiliate destination and tracking attribution in the relevant affiliate dashboard before publishing.

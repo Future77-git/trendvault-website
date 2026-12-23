@@ -1,5 +1,4 @@
-// TrendVault product catalogue. Product photos were supplied by TrendVault.
-// Prices are intentionally shown as "Check current price" because listings can change.
+// TrendVault 4.0 — curated product catalogue and discovery interactions.
 const products = [
   {
     id: "bath-mat",
@@ -43,53 +42,112 @@ const products = [
 ];
 
 const grid = document.querySelector("#product-grid");
-function renderProducts(filter = "all") {
-  const visible = products.filter(p => filter === "all" || p.category === filter);
-  grid.innerHTML = visible.map(p => {
-    const ready = p.affiliateUrl.startsWith("https://");
-    const action = ready
-      ? `<a class="deal-link" href="${p.affiliateUrl}" target="_blank" rel="sponsored nofollow noopener">View on ${p.merchant} ↗</a>`
-      : `<span class="deal-link" title="Affiliate link not configured">Link coming soon</span>`;
-    const gallery = p.gallery.map((src, i) => `<button class="product-thumb ${i === 0 ? "selected" : ""}" type="button" data-image="${src}" aria-label="Show product image ${i + 1}"><img src="${src}" alt="" loading="lazy"></button>`).join("");
-    return `<article class="product-card">
+const searchInput = document.querySelector("#product-search");
+const countLabel = document.querySelector("#results-count");
+let activeFilter = "all";
+let searchTerm = "";
+
+function renderProducts() {
+  const visible = products.filter(product => {
+    const matchesFilter = activeFilter === "all" || product.category === activeFilter;
+    const haystack = `${product.name} ${product.categoryLabel} ${product.description} ${product.merchant}`.toLowerCase();
+    return matchesFilter && haystack.includes(searchTerm);
+  });
+
+  countLabel.textContent = `${String(visible.length).padStart(2, "0")} ${visible.length === 1 ? "DISCOVERY" : "DISCOVERIES"}`;
+
+  if (!visible.length) {
+    grid.innerHTML = `<div class="empty-state"><span>✳</span><h3>No finds in this search.</h3><p>Try another word or clear your filters.</p><button type="button" class="clear-search">Clear search</button></div>`;
+    grid.querySelector(".clear-search").addEventListener("click", () => {
+      searchInput.value = "";
+      searchTerm = "";
+      activeFilter = "all";
+      document.querySelectorAll(".filter").forEach(button => button.classList.toggle("active", button.dataset.filter === "all"));
+      renderProducts();
+    });
+    return;
+  }
+
+  grid.innerHTML = visible.map(product => {
+    const action = product.affiliateUrl
+      ? `<a class="deal-link" href="${product.affiliateUrl}" target="_blank" rel="sponsored nofollow noopener">VIEW ON ${product.merchant.toUpperCase()} ↗</a>`
+      : `<span class="deal-link">LINK COMING SOON</span>`;
+    const gallery = product.gallery.map((src, index) =>
+      `<button class="product-thumb ${index === 0 ? "selected" : ""}" type="button" data-image="${src}" aria-label="Show product image ${index + 1}" aria-pressed="${index === 0}"><img src="${src}" alt="" loading="lazy"></button>`
+    ).join("");
+    return `<article class="product-card" data-product="${product.id}">
       <div class="product-image-wrap">
-        <img class="product-image" src="${p.image}" alt="${p.name}" loading="lazy">
-        <span class="product-tag">${p.tag}</span>
+        <img class="product-image" src="${product.image}" alt="${product.name}" loading="lazy">
+        <span class="product-tag">${product.tag}</span>
       </div>
       <div class="product-info">
-        <span class="product-category">${p.categoryLabel} · ${p.merchant}</span>
-        <h3>${p.name}</h3>
-        <p>${p.description}</p>
+        <span class="product-category">${product.categoryLabel} · ${product.merchant}</span>
+        <h3>${product.name}</h3>
+        <p>${product.description}</p>
         <div class="product-gallery" aria-label="More product photos">${gallery}</div>
-        <div class="product-bottom"><span class="price">${p.price}</span>${action}</div>
+        <div class="product-bottom"><span class="price">${product.price}</span>${action}</div>
       </div>
     </article>`;
   }).join("");
+
   grid.querySelectorAll(".product-thumb").forEach(thumb => {
     thumb.addEventListener("click", () => {
       const card = thumb.closest(".product-card");
       card.querySelector(".product-image").src = thumb.dataset.image;
-      card.querySelectorAll(".product-thumb").forEach(t => t.classList.remove("selected"));
+      card.querySelectorAll(".product-thumb").forEach(item => {
+        item.classList.remove("selected");
+        item.setAttribute("aria-pressed", "false");
+      });
       thumb.classList.add("selected");
+      thumb.setAttribute("aria-pressed", "true");
     });
   });
 }
+
 document.querySelectorAll(".filter").forEach(button => {
   button.addEventListener("click", () => {
-    document.querySelectorAll(".filter").forEach(b => b.classList.remove("active"));
-    button.classList.add("active");
-    renderProducts(button.dataset.filter);
+    activeFilter = button.dataset.filter;
+    document.querySelectorAll(".filter").forEach(item => item.classList.toggle("active", item === button));
+    renderProducts();
   });
 });
-const toggle = document.querySelector(".menu-toggle");
-toggle.addEventListener("click", () => {
-  const nav = document.querySelector(".desktop-nav");
-  const open = nav.classList.toggle("open");
-  toggle.setAttribute("aria-expanded", String(open));
+
+searchInput.addEventListener("input", event => {
+  searchTerm = event.target.value.trim().toLowerCase();
+  renderProducts();
 });
-document.querySelectorAll(".desktop-nav a").forEach(a => a.addEventListener("click", () => {
-  document.querySelector(".desktop-nav").classList.remove("open");
-  toggle.setAttribute("aria-expanded", "false");
+
+document.querySelectorAll("[data-jump-filter]").forEach(card => {
+  card.addEventListener("click", () => {
+    activeFilter = card.dataset.jumpFilter;
+    document.querySelectorAll(".filter").forEach(button => button.classList.toggle("active", button.dataset.filter === activeFilter));
+    renderProducts();
+  });
+});
+
+const menuToggle = document.querySelector(".menu-toggle");
+const nav = document.querySelector(".desktop-nav");
+menuToggle.addEventListener("click", () => {
+  const isOpen = nav.classList.toggle("open");
+  menuToggle.setAttribute("aria-expanded", String(isOpen));
+  menuToggle.setAttribute("aria-label", isOpen ? "Close navigation" : "Open navigation");
+});
+document.querySelectorAll(".desktop-nav a").forEach(link => link.addEventListener("click", () => {
+  nav.classList.remove("open");
+  menuToggle.setAttribute("aria-expanded", "false");
 }));
+
+document.addEventListener("keydown", event => {
+  if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
+    event.preventDefault();
+    searchInput.focus();
+  }
+  if (event.key === "Escape") {
+    searchInput.blur();
+    nav.classList.remove("open");
+    menuToggle.setAttribute("aria-expanded", "false");
+  }
+});
+
 document.querySelector("#year").textContent = new Date().getFullYear();
 renderProducts();
