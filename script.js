@@ -1,6 +1,32 @@
 // TrendVault 4.0 — curated product catalogue and discovery interactions.
 const products = [
   {
+    id: "urevo-strol-2e-pro",
+    name: "UREVO Strol 2E Pro Walking Pad",
+    category: "lifestyle",
+    categoryLabel: "FITNESS & LIFESTYLE",
+    merchant: "Amazon",
+    description: "A compact walking and running treadmill designed to bring more movement into your everyday routine.",
+    price: "Check current price",
+    image: "assets/urevo-walk-run.webp",
+    gallery: ["assets/urevo-walk-run.webp", "assets/urevo-desk-walking.webp", "assets/urevo-incline.webp", "assets/urevo-music-app.webp", "assets/urevo-running-display.webp", "assets/urevo-folding-storage.webp", "assets/urevo-cushioning.webp", "assets/urevo-progress-tracking.webp"],
+    affiliateUrl: "https://link.amazon/B01LwNwl7",
+    tag: "ACTIVE LIVING"
+  },
+  {
+    id: "fire-tv-stick-4k-plus",
+    name: "Amazon Fire TV Stick 4K Plus",
+    category: "home",
+    categoryLabel: "HOME ENTERTAINMENT",
+    merchant: "Amazon",
+    description: "A compact streaming device that brings compatible streaming apps and entertainment to your TV.",
+    price: "Check current price",
+    image: "assets/fire-tv-4k-plus-product.webp",
+    gallery: ["assets/fire-tv-4k-plus-product.webp", "assets/fire-tv-4k-plus-cinematic.webp"],
+    affiliateUrl: "https://link.amazon/B05oM5qUG",
+    tag: "ENTERTAINMENT FIND"
+  },
+  {
     id: "bath-mat",
     name: "3D Pebble Memory Sponge Bathroom Mat",
     category: "home",

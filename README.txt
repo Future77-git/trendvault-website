@@ -26,3 +26,11 @@ Make sure the assets folder is uploaded with its files. GitHub can upload multip
 AFFILIATE LINKS
 The product destinations supplied by the site owner are retained in script.js.
 Verify each affiliate destination and tracking attribution in the relevant affiliate dashboard before publishing.
+
+
+V4.1 UPDATE (23 DECEMBER 2026)
+- Added UREVO Strol 2E Pro walking pad product card with 8 supplied product images.
+- Added Amazon Fire TV Stick 4K Plus product card with 2 supplied product images.
+- Preserved the existing three product cards and their affiliate destinations.
+- New Amazon destinations are the exact short links supplied by the site owner.
+- This package is prepared for upload to the existing GitHub repository; it has not been pushed or deployed automatically.
